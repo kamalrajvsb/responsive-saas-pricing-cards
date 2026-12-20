@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CloudFlow SaaS pricing plans. Simple, transparent pricing with flexible monthly and yearly billing options built for individuals, growing teams, and enterprises.">
+  <title>CloudFlow — Simple Pricing. Powerful Growth.</title>
+
+  <!-- Modern SaaS Typography (falls back cleanly to system fonts when offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Skip Link for Keyboard Accessibility -->
+  <a class="skip-link" href="#pricing">Skip to pricing plans</a>
+
+  <!-- Subtle Ambient Gradient Background -->
+  <div class="bg-decor" aria-hidden="true">
+    <div class="bg-orb bg-orb-purple"></div>
+    <div class="bg-orb bg-orb-blue"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- ================= HEADER / NAVIGATION ================= -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="CloudFlow Home">
+        <span class="brand-text">Cloud<span class="brand-accent">Flow</span></span>
+      </a>
+
+      <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link">Home</a></li>
+          <li><a href="#features" class="nav-link">Features</a></li>
+          <li><a href="#pricing" class="nav-link is-current" aria-current="page">Pricing</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <a href="#pricing" class="btn btn-primary btn-sm nav-cta-mobile">Get Started</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#pricing" class="btn btn-primary btn-sm nav-cta-desktop">Get Started</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Open navigation menu"
+        >
+          <span class="menu-bar" aria-hidden="true"></span>
+          <span class="menu-bar" aria-hidden="true"></span>
+          <span class="menu-bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-badge">
+          <span class="hero-badge-dot" aria-hidden="true"></span>
+          <span>Transparent Pricing &ndash; No Hidden Fees</span>
+        </div>
+
+        <h1 class="hero-title" id="hero-title">
+          Simple Pricing. <span class="gradient-text">Powerful Growth.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Choose the perfect plan for your business. Flexible pricing that grows with you.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= PRICING SECTION ================= -->
+    <section
+      class="pricing-section"
+      id="pricing"
+      aria-labelledby="pricing-heading"
+    >
+      <div class="container">
+        <h2 class="sr-only" id="pricing-heading">Subscription Pricing Plans</h2>
+
+        <!-- Accessible Monthly / Yearly Billing Toggle -->
+        <div class="billing-toggle-wrapper">
+          <div
+            class="billing-toggle"
+            role="group"
+            aria-label="Select billing cycle"
+            data-billing-toggle
+          >
+            <button
+              type="button"
+              class="toggle-btn is-active"
+              id="billing-monthly"
+              data-billing="monthly"
+              aria-pressed="true"
+            >
+              Monthly
+            </button>
+            <button
+              type="button"
+              class="toggle-btn"
+              id="billing-yearly"
+              data-billing="yearly"
+              aria-pressed="false"
+              aria-describedby="yearly-savings-badge"
+            >
+              Yearly
+            </button>
+          </div>
+          <span class="savings-badge" id="yearly-savings-badge">Save 20%</span>
+        </div>
+
+        <p class="billing-clarification" id="billing-summary" aria-live="polite">
+          Showing monthly billing. Switch to yearly billing to save 20% on every plan, billed annually.
+        </p>
+
+        <!-- Pricing Cards Grid (All pricing data stored in HTML data attributes) -->
+        <div class="pricing-grid">
+          <!-- PLAN 1: STARTER -->
+          <article
+            class="pricing-card"
+            data-plan-card
+            data-plan-id="starter"
+            data-plan-name="Starter"
+            data-currency="$"
+            data-monthly-price="9"
+            data-yearly-price="86"
+            data-monthly-period="/month"
+            data-yearly-period="/year"
+            data-monthly-note="Billed monthly &middot; Cancel anytime"
+            data-yearly-note="Billed annually as a single payment"
+          >
+            <div class="card-header">
+              <p class="plan-label">Starter</p>
+              <p class="plan-description">Perfect for individuals starting their journey.</p>
+            </div>
+
+            <div class="price-block">
+              <div class="price-display">
+                <span class="price-currency" aria-hidden="true">$</span>
+                <span class="price-value" data-price-value>9</span>
+                <span class="price-period" data-price-period>/month</span>
+              </div>
+              <p class="price-note" data-price-note>Billed monthly &middot; Cancel anytime</p>
+              <p class="price-savings" data-price-savings hidden></p>
+            </div>
+
+            <button
+              type="button"
+              class="btn btn-secondary btn-block plan-cta"
+              data-plan-action="select"
+              aria-label="Get Started with Starter plan"
+            >
+              Get Started
+            </button>
+
+            <div class="feature-divider" aria-hidden="true"></div>
+
+            <p class="features-heading">What&rsquo;s included</p>
+            <ul class="feature-list">
+              <li class="feature-item">
+                <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 10.5L8.25 13.75L15 6.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>1 User</span>
+              </li>
+              <li class="feature-item">
+                <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 10.5L8.25 13.75L15 6.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>5 Projects</span>
+              </li>
+              <li class="feature-item">
+                <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 10.5L8.25 13.75L15 6.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Basic Analytics</span>
+              </li>
+              <li class="feature-item">
+                <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 10.5L8.25 13.75L15 6.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>5GB Storage</span>
+              </li>
+              <li class="feature-item">
+                <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 10.5L8.25 13.75L15 6.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Email Support</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- PLAN 2: PROFESSIONAL (HIGHLIGHTED) -->
+          <article
+            class="pricing-card is-popular"
+            data-plan-card
+            data-plan-id="professional"
+            data-plan-name="Professional"
+            data-currency="$"
+            data-monthly-price="19"
+            data-yearly-price="182"
+            data-monthly-period="/month"
+            data-yearly-period="/year"
+            data-monthly-note="Billed monthly &middot; Cancel anytime"
+            data-yearly-note="Billed annually as a single payment"
+          >
+            <div class="card-ribbon ribbon-popular">Most Popular</div>
+
+            <div class="card-header">
+              <p class="plan-label">Professional</p>
+              <p class="plan-description">Everything you need to grow your business.</p>
+            </div>
+
+            <div class="price-block">
+              <div class="price-display">
+                <span class="price-currency" aria-hidden="true">$</span>
+                <span class="price-value" data-price-value>19</span>
+                <span class="price-period" data-price-period>/month</span>
+              </div>
+              <p class="price-note" data-price-note>Billed monthly &middot; Cancel anytime</p>
+              <p class="price-savings" data-price-savings hidden></p>
+            </div>
+
+            <button
+              type="button"
+              class="btn btn-primary btn-block plan-cta"
+              data-plan-action="select"
+              aria-label="Choose Pro Professional plan"
+            >
+              Choose Pro
+            </button>
+
+            <div class="feature-divider" aria-hidden="true"></div>
+
+            <p class="features-heading">Everything in Starter, plus</p>
+            <ul class="feature-list">
+              <li class="feature-item">
+                <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 10.5L8.25 13.75L15 6.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>5 Users</span>
+              </li>
+              <li class="feature-item">
+                <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 10.5L8.25 13.75L15 6.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Unlimited Projects</span>
+              </li>
+              <li class="feature-item">
+                <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 10.5L8.25 13.75L15 6.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Advanced Analytics</span>
+              </li>
+              <li class="feature-item">
+                <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 10.5L8.25 13.75L15 6.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>50GB Storage</span>
+              </li>
+              <li class="feature-item">
+                <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 10.5L8.25 13.75L15 6.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Priority Support</span>
+              </li>
+              <li class="feature-item">
+                <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 10.5L8.25 13.75L15 6.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Custom Reports</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- PLAN 3: ENTERPRISE -->
+          <article
+            class="pricing-card is-enterprise"
+            data-plan-card
+            data-plan-id="enterprise"
+            data-plan-name="Enterprise"
+            data-currency="$"
+            data-monthly-price="39"
+            data-yearly-price="374"
+            data-monthly-period="/month"
+            data-yearly-period="/year"
+            data-monthly-note="Billed monthly &middot; Cancel anytime"
+            data-yearly-note="Billed annually as a single payment"
+          >
+            <div class="card-ribbon ribbon-value">Best Value</div>
+
+            <div class="card-header">
+              <p class="plan-label">Enterprise</p>
+              <p class="plan-description">Advanced tools for teams and growing organizations.</p>
+            </div>
+
+            <div class="price-block">
+              <div class="price-display">
+                <span class="price-currency" aria-hidden="true">$</span>
+                <span class="price-value" data-price-value>39</span>
+                <span class="price-period" data-price-period>/month</span>
+              </div>
+              <p class="price-note" data-price-note>Billed monthly &middot; Cancel anytime</p>
+              <p class="price-savings" data-price-savings hidden></p>
+            </div>
+
+            <button
+              type="button"
+              class="btn btn-secondary btn-block plan-cta"
+              data-plan-action="contact"
+              aria-label="Contact Sales for Enterprise plan"
+            >
+              Contact Sales
+            </button>
+
+            <div class="feature-divider" aria-hidden="true"></div>
+
+            <p class="features-heading">Everything in Professional, plus</p>
+            <ul class="feature-list">
+              <li class="feature-item">
+                <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 10.5L8.25 13.75L15 6.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Unlimited Users</span>
+              </li>
+              <li class="feature-item">
+                <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 10.5L8.25 13.75L15 6.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Unlimited Projects</span>
+              </li>
+              <li class="feature-item">
+                <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 10.5L8.25 13.75L15 6.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Premium Analytics</span>
+              </li>
+              <li class="feature-item">
+                <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 10.5L8.25 13.75L15 6.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>500GB Storage</span>
+              </li>
+              <li class="feature-item">
+                <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 10.5L8.25 13.75L15 6.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>24/7 Priority Support</span>
+              </li>
+              <li class="feature-item">
+                <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 10.5L8.25 13.75L15 6.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Dedicated Account Manager</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="pricing-footnote">
+          All prices are listed in USD. Yearly subscriptions are billed annually upfront and include a 20% discount compared to paying monthly for 12 months. Upgrade, downgrade, or cancel anytime.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES SECTION ================= -->
+    <section class="features-section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Built for Reliability</p>
+          <h2 class="section-title" id="features-title">Included in every CloudFlow plan</h2>
+          <p class="section-subtitle">
+            Core infrastructure, security, and support come standard so you can focus on shipping great work.
+          </p>
+        </div>
+
+        <div class="highlights-grid">
+          <div class="highlight-card">
+            <div class="highlight-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+            </div>
+            <h3>Enterprise-grade security</h3>
+            <p>End-to-end encryption in transit and at rest with automated daily backups across all workspaces.</p>
+          </div>
+
+          <div class="highlight-card">
+            <div class="highlight-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              </svg>
+            </div>
+            <h3>99.9% uptime guarantee</h3>
+            <p>Globally distributed cloud infrastructure engineered for fast load times and reliable availability.</p>
+          </div>
+
+          <div class="highlight-card">
+            <div class="highlight-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 3h5v5"/>
+                <path d="M8 21H3v-5"/>
+                <path d="M21 3l-7 7"/>
+                <path d="M3 21l7-7"/>
+              </svg>
+            </div>
+            <h3>Flexible plan changes</h3>
+            <p>Switch between plans or billing cycles as your team evolves, with transparent prorated adjustments.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT SECTION ================= -->
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-panel">
+          <div class="contact-info">
+            <p class="section-eyebrow">Contact Sales</p>
+            <h2 class="section-title" id="contact-title">Need help choosing the right plan?</h2>
+            <p class="contact-copy">
+              Tell us about your team and workflow. Our specialists will help you pick the right CloudFlow tier or walk you through Enterprise options.
+            </p>
+            <ul class="contact-points">
+              <li>Guided onboarding for growing teams</li>
+              <li>Custom security and billing review for Enterprise</li>
+              <li>Response within one business day</li>
+            </ul>
+          </div>
+
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="form-row">
+              <label for="contact-name">Full name</label>
+              <input type="text" id="contact-name" name="name" placeholder="Jordan Lee" required autocomplete="name">
+            </div>
+
+            <div class="form-row">
+              <label for="contact-email">Work email</label>
+              <input type="email" id="contact-email" name="email" placeholder="jordan@company.com" required autocomplete="email">
+            </div>
+
+            <div class="form-row">
+              <label for="contact-plan">Plan of interest</label>
+              <select id="contact-plan" name="plan">
+                <option value="Starter">Starter</option>
+                <option value="Professional">Professional</option>
+                <option value="Enterprise" selected>Enterprise</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label for="contact-message">How can we help?</label>
+              <textarea id="contact-message" name="message" rows="3" placeholder="Share your team size or requirements..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+            <p class="form-feedback" id="contact-feedback" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="#home" class="brand footer-brand" aria-label="CloudFlow Home">
+            <span class="brand-text">Cloud<span class="brand-accent">Flow</span></span>
+          </a>
+          <p class="footer-description">
+            Modern cloud workflow tools with transparent pricing designed to help individuals, startups, and enterprises scale with confidence.
+          </p>
+        </div>
+
+        <div class="footer-links-col">
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-list">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h3 class="footer-heading">Legal</h3>
+          <ul class="footer-list">
+            <li>
+              <button type="button" class="footer-link-btn" data-legal-modal="privacy">Privacy Policy</button>
+            </li>
+            <li>
+              <button type="button" class="footer-link-btn" data-legal-modal="terms">Terms of Service</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">&copy; <span id="current-year">2026</span> CloudFlow. All rights reserved.</p>
+        <p class="footer-note">Built with clean HTML5, CSS3 &amp; Vanilla JavaScript.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= ACCESSIBLE PLAN / LEGAL MODAL ================= -->
+  <div class="modal-backdrop" id="app-modal" hidden>
+    <div
+      class="modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      aria-describedby="modal-description"
+      tabindex="-1"
+    >
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close dialog">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <p class="modal-eyebrow" id="modal-eyebrow">Plan Summary</p>
+      <h2 class="modal-title" id="modal-title">Starter Plan</h2>
+      <p class="modal-description" id="modal-description"></p>
+
+      <div class="modal-body" id="modal-body"></div>
+
+      <div class="modal-actions" id="modal-actions">
+        <button type="button" class="btn btn-primary" id="modal-primary-btn">Continue</button>
+        <button type="button" class="btn btn-secondary" id="modal-secondary-btn">Close</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+
